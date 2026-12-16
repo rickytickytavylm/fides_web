@@ -46,6 +46,12 @@
     var id = new URLSearchParams(location.search).get('id') || '';
     var org = A.organizerById(id);
     if (!org) {
+      if (A.packReady && !A.packReady()) {
+        root.innerHTML = window.Vera && Vera.skeleton
+          ? Vera.skeleton('day', 'Загружаем организатора')
+          : '';
+        return;
+      }
       root.innerHTML =
         '<nav class="breadcrumbs in-shell"><a href="index.html">Главная</a><span>/</span><a href="events.html">Афиша</a><span>/</span><span>Не найден</span></nav>' +
         '<header class="page-head in-shell"><div><h1>Организатор не найден</h1></div></header>' +
