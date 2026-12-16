@@ -1,0 +1,1 @@
+('spirit:retreat-online', 'retreat-online', 'Реколлекции онлайн', 'published', True, False, True, 1711)
